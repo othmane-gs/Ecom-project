@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Orders{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>📦 All Orders</h1>
+    <table class="table table-striped fade-in">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th class="text-right">Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td><strong>#{{ order.id }}</strong></td>
+                <td>
+                    <strong>{{ order.user.name }}</strong><br>
+                    <small class="text-muted">{{ order.user.email }}</small>
+                </td>
+                <td>{{ order.createdAt|date('M d, Y') }}<br><small class="text-muted">{{ order.createdAt|date('H:i') }}</small></td>
+                <td class="text-right"><strong>{{ order.total|number_format(2) }} €</strong></td>
+                <td>
+                    {% if order.status == 'pending' %}
+                        <span class="status-pending">{{ order.status }}</span>
+                    {% elseif order.status == 'paid' or order.status == 'confirmed' %}
+                        <span class="status-processing">{{ order.status }}</span>
+                    {% elseif order.status == 'shipped' or order.status == 'delivered' %}
+                        <span class="status-completed">{{ order.status }}</span>
+                    {% elseif order.status == 'cancelled' %}
+                        <span class="status-cancelled">{{ order.status }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ order.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_admin_order_show', {id: order.id}) }}" class="btn btn-primary btn-sm">View Details</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <div class="empty-state-text">No orders found.</div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+

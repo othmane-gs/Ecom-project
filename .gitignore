@@ -1,0 +1,93 @@
+# ============================================
+# Project .gitignore
+# ============================================
+
+# ============================================
+# Environment & Configuration
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.test
+.env.prod
+config/db.php
+
+# ============================================
+# Symfony (ecom-admin)
+# ============================================
+/ecom-admin/var/
+/ecom-admin/vendor/
+/ecom-admin/.env.local
+/ecom-admin/.env.local.php
+/ecom-admin/.env.*.local
+/ecom-admin/public/bundles/
+/ecom-admin/var/cache/
+/ecom-admin/var/log/
+/ecom-admin/var/sessions/
+
+# Symfony build files
+/ecom-admin/public/build/
+/ecom-admin/node_modules/
+/ecom-admin/npm-debug.log
+/ecom-admin/yarn-error.log
+
+# PHPUnit
+/ecom-admin/.phpunit.result.cache
+/ecom-admin/phpunit.xml
+
+# ============================================
+# PHP General
+# ============================================
+composer.phar
+/vendor/
+composer.lock
+
+# PHP CS Fixer
+.php_cs.cache
+.php-cs-fixer.cache
+
+# PHPStorm
+.idea/
+*.iml
+*.iws
+.idea_modules/
+
+# ============================================
+# Logs
+# ============================================
+*.log
+logs/
+/ecom-client/logs/
+/ecom-admin/var/log/
+
+# ============================================
+# Editor & IDE
+# ============================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# ============================================
+# Build & Cache
+# ============================================
+/build/
+/dist/
+.cache/
+*.cache
+
+# ============================================
+# Uploads & Media
+# ============================================
+/ecom-client/public/uploads/
+/ecom-admin/public/uploads/
+/ecom-admin/public/products/
+
+# ============================================
+# Temporary Files
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+

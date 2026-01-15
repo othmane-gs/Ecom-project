@@ -1,0 +1,57 @@
+security:
+    enable_authenticator_manager: true
+    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    password_hashers:
+        App\Entity\User:
+            id: App\Security\PlaintextPasswordHasher
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    providers:
+        # users_in_memory: { memory: null }
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+            
+            # Use HTTP Basic for simplicity or Form Login if requested
+            # Since we share DB with native PHP which sets session, Symfony won't read native PHP session automatically
+            # without complex config. 
+            # We will use HTTP Basic Auth for Admin and User for simplicity in this separate app context
+            # Or Form Login. Let's use Form Login or HTTP Basic.
+            # Prompt doesn't specify SSO.
+            # I'll use http_basic for quick testing or form_login.
+            http_basic:
+                realm: Secured Area
+
+            # form_login:
+            #    login_path: login
+            #    check_path: login
+                
+            logout:
+                path: logout
+
+            # activate different ways to authenticate
+            # https://symfony.com/doc/current/security.html#the-firewall
+
+            # https://symfony.com/doc/current/security/impersonating_user.html
+            # switch_user: true
+
+    # Easy way to control access for large sections of your site
+    # Note: Only the *first* access control that matches will be used
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/me, roles: ROLE_USER }
+        # - { path: ^/profile, roles: ROLE_USER }
+
+when@test:
+    security:
+        password_hashers:
+            App\Entity\User:
+                id: App\Security\PlaintextPasswordHasher
